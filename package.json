@@ -10,7 +10,8 @@
     "check": "node tools/build.mjs --check",
     "validate": "node tools/validate.mjs",
     "test": "npm run check && npm run validate",
-    "package:openai": "npm run build && node tools/package-openai.mjs"
+    "package:openai": "npm run build && node tools/package-openai.mjs",
+    "package:codex": "npm run build && node tools/package-codex.mjs"
   },
   "engines": {
     "node": ">=20"

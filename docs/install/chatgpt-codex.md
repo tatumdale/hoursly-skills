@@ -1,6 +1,40 @@
 # Install in ChatGPT and Codex
 
-This guide covers skills using a separately added Hoursly MCP server. The repository also contains a portable plugin package, but it is a separate connection with its own OAuth grant. You do not need to install the package to use the skills with a manually added MCP server. See [host evidence](../hosts.md) before treating the bundled package as tested.
+## Native Codex plugin
+
+Run these commands from the repository root with Node 20 or later, zip and Codex installed.
+
+```bash
+npm run package:codex
+codex plugin marketplace add "$PWD/dist/codex"
+codex plugin add hoursly-codex@hoursly-native
+```
+
+If you have the native ZIP, extract it to a permanent folder and use that folder in place of "$PWD/dist/codex". Keep the hidden .agents folder. The ZIP contains a local marketplace. Use the separate portable package for ChatGPT uploads.
+
+Complete Hoursly consent for the workspaces and access level you need. If Desktop reports that `hoursly_codex` is not logged in even after CLI consent, check which credential store Desktop uses. On macOS, this command lists the setting for running Codex app servers without printing their other arguments.
+
+```bash
+ps -axo command= | grep '[c]odex .*app-server' | grep -oE 'features[.]secret_auth_storage=(true|false)'
+```
+
+For Desktop 26.1212.21740 with `features.secret_auth_storage=true`, use the bundled CLI below. This sets the credential store and server URL for the login command only. It does not add a standalone server.
+
+```bash
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex -c 'features.secret_auth_storage=true' -c 'mcp_servers.hoursly_codex.url="https://mcp.hoursly.app/mcp"' mcp login hoursly_codex --oauth-client-registration dcr
+```
+
+For a standalone CLI using its default store, the equivalent command is below. A successful login in one store does not prove that a host using another store can access it.
+
+```bash
+codex -c 'mcp_servers.hoursly_codex.url="https://mcp.hoursly.app/mcp"' mcp login hoursly_codex --oauth-client-registration dcr
+```
+
+In a fresh chat, select Hoursly Codex with the @ picker. Ask it to use only `hoursly_codex`, call `get_my_access` and `list_workspaces`, and compare callable tool names with `tools_available`. The counts depend on consent. If the server is still starting, wait for it to connect before retrying. A separate manual connection may have different permissions.
+
+## Standalone skills
+
+This section covers skills using a separately added Hoursly MCP server. The repository also contains a portable plugin package, but it is a separate connection with its own OAuth grant. You do not need to install the package to use the skills with a manually added MCP server. See [host evidence](../hosts.md) before treating the bundled package as tested.
 
 See the [skills and MCP briefing](../skills-and-connection-briefing.md) for the full skill inventory and file locations.
 

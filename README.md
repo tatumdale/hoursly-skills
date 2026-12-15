@@ -2,6 +2,8 @@
 
 Installable agent skills for the [Hoursly](https://hoursly.app) MCP server. They give your AI assistant tested, repeatable workflows on top of your Hoursly data: logging and reviewing time, billing readiness, team and project reports, and charity grant reporting.
 
+For Codex Desktop, use the [native Hoursly Codex package](docs/install/chatgpt-codex.md#native-codex-plugin).
+
 The repository also contains an early portable [Hoursly plugin package](plugins/hoursly/) for ChatGPT and Codex. It bundles 19 distinct workflows and the Hoursly MCP connection; see the [plugin build and release notes](docs/openai-plugin.md). It is a local test package, not a marketplace publication.
 
 The skills use the open [Agent Skills](https://agentskills.io) format. Host-specific evidence tools determine which sources are available: the computer-history layer needs host access to recorded evidence; connected calendars and email can supply additional online and offline context.
@@ -91,6 +93,7 @@ evals/, fixtures/           evaluation harness and synthetic data (planned)
 ```bash
 npm run build      # copy shared text and selected skills into the plugin
 npm test           # check shared text is current, then validate every skill
+npm run package:codex   # build the native Codex marketplace and zip
 npm run package:openai  # build the local ChatGPT/Codex plugin zip
 ```
 

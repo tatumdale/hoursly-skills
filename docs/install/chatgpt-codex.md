@@ -1,6 +1,28 @@
 # Install in ChatGPT and Codex
 
-This guide covers skills using a separately added Hoursly MCP server. The repository also contains a portable plugin package, but it is a separate connection with its own OAuth grant. You do not need to install the package to use the skills with a manually added MCP server. See [host evidence](../hosts.md) before treating the bundled package as tested.
+## Native Codex plugin
+
+Run these commands from the repository root with Node 20 or later, zip and Codex installed.
+
+```bash
+npm run package:codex
+codex plugin marketplace add "$PWD/dist/codex"
+codex plugin add hoursly-codex@hoursly-native
+```
+
+If you have the native ZIP, extract it to a permanent folder and use that folder in place of "$PWD/dist/codex". Keep the hidden .agents folder. The ZIP contains a local marketplace. Use the separate portable package for ChatGPT uploads.
+
+Complete Hoursly consent for the workspaces and access level you need. If Codex does not offer sign-in, run the following command. It supplies the server URL for this login only.
+
+```bash
+codex -c 'mcp_servers.hoursly_codex.url="https://mcp.hoursly.app/mcp"' mcp login hoursly_codex --oauth-client-registration dcr
+```
+
+In a fresh chat, select Hoursly Codex with the @ picker. Ask it to use only `hoursly_codex`, call `get_my_access` and `list_workspaces`, and compare callable tool names with `tools_available`. The counts depend on consent. If the server is still starting, wait for it to connect before retrying. A separate manual connection may have different permissions.
+
+## Standalone skills
+
+This section covers skills using a separately added Hoursly MCP server. The repository also contains a portable plugin package, but it is a separate connection with its own OAuth grant. You do not need to install the package to use the skills with a manually added MCP server. See [host evidence](../hosts.md) before treating the bundled package as tested.
 
 See the [skills and MCP briefing](../skills-and-connection-briefing.md) for the full skill inventory and file locations.
 

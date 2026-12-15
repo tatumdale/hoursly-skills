@@ -18,6 +18,8 @@ All hosts below read the same `SKILL.md` format. What differs is where skills ar
 
 On 15 December 2026, the bundled Codex 0.178.0-alpha.5 app server identified `hoursly-codex@hoursly-native` as the owner of `hoursly_codex`. We called `get_my_access` and `list_workspaces` through that server. Standard consent allowed 141 tools and withheld 12.
 
+Desktop 26.1212.21740 started its app server with `features.secret_auth_storage=true`. The bundled CLI defaulted to false. With the original CLI login, switching that flag to true reproduced Desktop's authentication failure. After [signing in with the Desktop setting](install/chatgpt-codex.md#native-codex-plugin), a live desktop conversation called both read tools and matched all 141 permitted names with zero extras. A separate app server with the same setting also connected. We did not test a full Desktop restart after this login.
+
 A local test receiver inspected the outgoing model request before inference. Three fresh threads with an explicit plugin mention included every permitted name under the plugin namespace. An unselected CLI run omitted the server while startup was pending. We did not run write tools, test full consent or verify the remote ChatGPT upload with this build.
 
 The native package keeps its manifest under `.codex-plugin/`. Adding a root `plugin.json` selects a different loader. The [Codex tool exposure logic](https://github.com/openai/codex/blob/c618b1008b55b01f44ffd6f6e836641906725ac6/codex-rs/core/src/mcp_tool_exposure.rs#L199-L223) limits the size of tool definitions for agent plugins. Compare the actual names sent to the model with the grant whenever the host changes.

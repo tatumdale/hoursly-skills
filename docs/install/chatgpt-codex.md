@@ -12,7 +12,19 @@ codex plugin add hoursly-codex@hoursly-native
 
 If you have the native ZIP, extract it to a permanent folder and use that folder in place of "$PWD/dist/codex". Keep the hidden .agents folder. The ZIP contains a local marketplace. Use the separate portable package for ChatGPT uploads.
 
-Complete Hoursly consent for the workspaces and access level you need. If Codex does not offer sign-in, run the following command. It supplies the server URL for this login only.
+Complete Hoursly consent for the workspaces and access level you need. If Desktop reports that `hoursly_codex` is not logged in even after CLI consent, check which credential store Desktop uses. On macOS, this command lists the setting for running Codex app servers without printing their other arguments.
+
+```bash
+ps -axo command= | grep '[c]odex .*app-server' | grep -oE 'features[.]secret_auth_storage=(true|false)'
+```
+
+For Desktop 26.1212.21740 with `features.secret_auth_storage=true`, use the bundled CLI below. This sets the credential store and server URL for the login command only. It does not add a standalone server.
+
+```bash
+/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex -c 'features.secret_auth_storage=true' -c 'mcp_servers.hoursly_codex.url="https://mcp.hoursly.app/mcp"' mcp login hoursly_codex --oauth-client-registration dcr
+```
+
+For a standalone CLI using its default store, the equivalent command is below. A successful login in one store does not prove that a host using another store can access it.
 
 ```bash
 codex -c 'mcp_servers.hoursly_codex.url="https://mcp.hoursly.app/mcp"' mcp login hoursly_codex --oauth-client-registration dcr

@@ -1,0 +1,6 @@
+{
+  "title":"My year in design",
+  "hoursly":true,
+  "aliases":{"Atlas":"Atlas","Lime":"Lime","Violet":"Violet"},
+  "cards":[["Atlas / Shop","A faster checkout","Shipped in July"],["Lime / Mobile","12 agent runs","Tested the beta"],["GitHub / Mobile","38 PRs merged","One app released"]]
+}

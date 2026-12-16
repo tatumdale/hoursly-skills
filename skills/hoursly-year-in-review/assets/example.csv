@@ -1,0 +1,15 @@
+id,date,client,project,hours,kind,tokens,runs
+01,2026-01-10,Atlas,Shop,31:30,human,,
+02,2026-02-10,Atlas,Shop,47,human,,
+03,2026-03-14,Lime,Studio,56,human,,
+04,2026-04-15,Lime,Studio,39,assisted,240000,
+05,2026-05-12,Violet,Design,22,human,,
+06,2026-06-18,Violet,Design,54,assisted,416000,
+07,2026-07-11,Atlas,Shop,26,human,,
+08,2026-08-21,Lime,Mobile,31,assisted,222000,
+09,2026-09-03,Lime,Mobile,64,assisted,820000,
+10,2026-09-04,Lime,Mobile,0,agent,312000,12
+11,2026-09-11,Atlas,Shop,36,human,,
+12,2026-10-14,Violet,Design,54,assisted,360000,
+13,2026-11-11,Lime,Mobile,39,human,,
+14,2026-12-11,Atlas,Shop,41,human,,

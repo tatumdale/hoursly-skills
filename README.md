@@ -2,13 +2,17 @@
 
 Installable agent skills for the [Hoursly](https://hoursly.app) MCP server. They give your AI assistant tested, repeatable workflows on top of your Hoursly data: logging and reviewing time, billing readiness, team and project reports, and charity grant reporting.
 
-For Codex Desktop, use the [native Hoursly Codex package](docs/install/chatgpt-codex.md#native-codex-plugin).
+For a personal recap, install [Year in Review](skills/hoursly-year-in-review/) separately. Copy the entire folder to `~/.codex/skills/hoursly-year-in-review/` for Codex, or use your host's standalone skill installer. No Hoursly plugin is required. Use a CSV, or read Hoursly through a ChatGPT plugin or a direct OAuth MCP connection. See the [rendering requirements](skills/hoursly-year-in-review/references/render.md) for MP4 export.
+
+> Use $hoursly-year-in-review to turn my time tracking CSV into a 30-second film. Keep clients anonymous and show me the storyboard first.
+
+For the bundled workflows in Codex Desktop, use the [native Hoursly Codex package](docs/install/chatgpt-codex.md#native-codex-plugin).
 
 The repository also contains an early portable [Hoursly plugin package](plugins/hoursly/) for ChatGPT and Codex. It bundles 19 distinct workflows and the Hoursly MCP connection; see the [plugin build and release notes](docs/openai-plugin.md). It is a local test package, not a marketplace publication.
 
 The skills use the open [Agent Skills](https://agentskills.io) format. Host-specific evidence tools determine which sources are available: the computer-history layer needs host access to recorded evidence; connected calendars and email can supply additional online and offline context.
 
-> **Status: candidate.** This repository contains 21 skill folders, including two older capture workflows retained for other hosts. The OpenAI package selects 19 distinct workflows. Structural validation has passed, while new host activation and end-to-end acceptance remain to be completed. See [docs/hosts.md](docs/hosts.md) for verified host behavior.
+> **Status: candidate.** This repository contains 22 skill folders, including two older capture workflows retained for other hosts. The OpenAI package selects 19 distinct workflows. Structural validation has passed, while new host activation and end-to-end acceptance remain to be completed. See [docs/hosts.md](docs/hosts.md) for verified host behavior.
 
 ## What a skill is, and what it is not
 
@@ -17,7 +21,7 @@ The skills use the open [Agent Skills](https://agentskills.io) format. Host-spec
 | **Hoursly MCP server** | Gives your assistant live data and controls (tools) | Know your preferred workflow or house style |
 | **Skill (this repo)** | Teaches the assistant a repeatable workflow, with safety rules | Connect to Hoursly on its own |
 
-A skill never replaces the connection. You connect the Hoursly MCP server in your assistant first, then install skills. Connection steps for each host are in [docs/install](docs/install/).
+For live Hoursly data, connect the Hoursly MCP server in your assistant. CSV reviews work offline. Connection steps for each host are in [docs/install](docs/install/).
 
 For the skill inventory, file locations, standalone MCP setup and the difference between skills and the bundled plugin, see the [skills and MCP briefing](docs/skills-and-connection-briefing.md).
 
@@ -39,6 +43,7 @@ For the skill inventory, file locations, standalone MCP setup and the difference
 | [`engagement-setup`](skills/engagement-setup/SKILL.md) | Sets up or closes a client engagement with agreements, roles and deliverables. | Relevant commercial and project management access |
 | [`invoice-prep`](skills/invoice-prep/SKILL.md) | Reviews billing readiness and prepares a draft; final VAT and numbering require an authoritative invoice path. | `rates.view` for figures; final invoice path pending |
 | [`engagement-health`](skills/engagement-health/SKILL.md) | Compares effort, allowance, delivery and permitted commercial figures. | Relevant report access |
+| [`hoursly-year-in-review`](skills/hoursly-year-in-review/SKILL.md) | Creates a personal work recap and vertical film. | CSV or read access to personal time through Hoursly MCP |
 | [`ai-work-review`](skills/ai-work-review/SKILL.md) | Reviews Agent work and links actual Human review minutes. | AI entry read access; write access for links |
 | [`ai-cost-close`](skills/ai-cost-close/SKILL.md) | Reviews AI purchases, usage, running costs and close evidence. | AI Materials and relevant financial access |
 | [`commercial-review`](skills/commercial-review/SKILL.md) | Reviews revenue, margin and AI economics for closed periods. | `rates.view`; `reports.margin` for margin |

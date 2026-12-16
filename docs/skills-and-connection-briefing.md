@@ -6,7 +6,7 @@ Updated 19 November 2026 from the Hoursly skills repository at commit `2d376aa` 
 
 An Hoursly skill contains instructions for a workflow. It explains which records to read, how to interpret them, what to show the user and when to ask before writing. A skill does not sign in, grant workspace access or call Hoursly by itself.
 
-The Hoursly MCP server provides the live tools and enforces the signed-in user's access. For a manual Codex setup, add the server URL `https://mcp.hoursly.app/mcp` under the name `hoursly`. The skill metadata uses that name. The plugin package separately declares `hoursly-plugin`; it has its own host attachment and OAuth grant. These two connections are not interchangeable.
+The Hoursly MCP server provides the live tools and enforces the signed-in user's access. For a manual Codex setup, add the server URL `https://mcp.hoursly.app/mcp` under the name `hoursly`. Skills that declare a named MCP dependency use that name. Year in Review has no named dependency. The plugin package separately declares `hoursly-plugin`; it has its own host attachment and OAuth grant. These two connections are not interchangeable.
 
 If the host cannot expose the named server or its tools, a skill cannot repair that connection. A skill may be selected correctly while its required Hoursly tool is unavailable. Check the host's MCP connection and exposed tools separately from skill selection.
 
@@ -26,11 +26,12 @@ The central installer at `tatumdale/skills-system` fetches the Hoursly skills re
 
 ## The 21 source skills
 
-All 21 skills are in the repository's `skills/` directory. The OpenAI package selects 19 of them through `tools/plugin-skills.mjs`.
+All 22 skills are in the repository's `skills/` directory. The OpenAI package selects 19 of them through `tools/plugin-skills.mjs`.
 
 | Skill | Purpose |
 |---|---|
 | `hoursly-core` | Applies Hoursly access, confirmation, money and disclosure rules. |
+| `hoursly-year-in-review` | Creates a recap from a CSV or an authorised Hoursly MCP connection. |
 | `capture-time` | Reconstructs a day or week from work evidence and proposes entries. |
 | `log-my-week` | Narrates a day or week, compares evidence with existing Hoursly records, and proposes Human and Agent entries. |
 | `log-last-week` | Week-specific ledger-first capture workflow retained for other hosts. |
@@ -52,7 +53,7 @@ All 21 skills are in the repository's `skills/` directory. The OpenAI package se
 | `grant-report` | Reports grant award, received funds, burn and effort, with a draft funder update. |
 | `ai-cost-close` | Reviews AI purchases, usage, costs and close evidence. |
 
-The OpenAI package includes `hoursly-core`, `log-my-week` and 17 other skills. It leaves out `capture-time` and `log-last-week` because `log-my-week` covers the day/week workflow in that package. The standalone source repository still installs all 21 skills.
+The OpenAI package includes `hoursly-core`, `log-my-week` and 17 other skills. It leaves out `capture-time` and `log-last-week` because `log-my-week` covers the day/week workflow in that package. Install `hoursly-year-in-review` separately. It works with CSV alone or with an existing Hoursly MCP connection, including a direct OAuth server or the ChatGPT plugin.
 
 ## The current logging rules
 

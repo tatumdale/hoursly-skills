@@ -121,3 +121,9 @@ Later on 2026-10-24, the desktop-bundled Codex CLI `0.164.0-alpha.11.1` register
 On 2026-10-29, the 0.4.0 candidate packaged 19 distinct skills and passed structural validation. A fresh Codex CLI 0.165.0-alpha.1.2 dry run selected `hoursly-core` and `invoice-prep` for invoice readiness. That CLI also rejected the portable `mcp.json` OAuth `extensions` field while loading the plugin server; the field follows the current OpenAI package guide. This run did not prove the bundled MCP connection. The remaining activation cases, ChatGPT installation, permissions, approved write/readback and legal/financial acceptance are still open.
 
 On 2026-11-02, the desktop-bundled Codex CLI 0.166.0-alpha.5.1 still logged `unknown field extensions, expected url or headers` for the installed 0.4.0 plugin's MCP server during a no-tool startup smoke test. The CLI returned the requested text, but the bundled Hoursly MCP connection did not load. This is a host compatibility finding, not a ChatGPT OAuth test.
+
+## Standalone Year in Review
+
+On 16 December 2026, local tests copied the skill into an isolated folder and ran the Python scripts without a plugin or MCP connection. A single-person CSV produced an anonymous HTML preview. The preview excluded private names and an instruction in the notes. A mixed-person CSV failed before export. Synthetic rows kept assisted time within human hours and counted agent runs separately.
+
+Run `python3 tools/test_year_in_review.py` to repeat these checks. Live retrieval through a ChatGPT plugin or a direct OAuth MCP connection remains unverified for this skill. The host must expose the chosen connection's read tools. Rendering requires the local tools in the [rendering guide](../skills/hoursly-year-in-review/references/render.md).

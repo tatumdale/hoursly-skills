@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hoursly Year in Review"
+  short_description: "Turn Hoursly or CSV time logs into a personal recap film"
+  default_prompt: "Use $hoursly-year-in-review to make my year in review from Hoursly or a time tracking CSV."
